@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="/css/styles.css">
+
+<h1>Gestión de Ventas</h1>
+
+<div class="card">
+    <form th:action="@{/api/ventas/guardar}" th:object="${venta}" method="post">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Fecha</label>
+                <input type="text" placeholder="YYYY-MM-DD" th:field="*{fechaVenta}">
+            </div>
+
+            <div class="field">
+                <label>Total</label>
+                <input type="number" step="0.01" th:field="*{total}">
+            </div>
+
+            <div class="field">
+                <label>DPI Cliente</label>
+                <input type="number" th:field="*{clientes.dpiCliente}">
+            </div>
+
+            <div class="field">
+                <label>Código Usuario</label>
+                <input type="number" th:field="*{usuarios.codigoUsuario}">
+            </div>
+
+        </div>
+
+        <div class="btn-row">
+            <button>Guardar</button>
+        </div>
+
+    </form>
+</div>
+
+<div class="card">
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Cliente</th>
+            <th>Usuario</th>
+            <th>Acción</th>
+        </tr>
+
+        <tr th:each="v : ${ventas}">
+            <td th:text="${v.codigoVenta}"></td>
+            <td th:text="${v.fechaVenta}"></td>
+            <td th:text="${v.total}"></td>
+            <td th:text="${v.clientes.dpiCliente}"></td>
+            <td th:text="${v.usuarios.codigoUsuario}"></td>
+
+            <td>
+                <form th:action="@{/api/ventas/eliminar/{id}(id=${v.codigoVenta})}" method="post">
+                    <button>Eliminar</button>
+                </form>
+
+                <form th:action="@{/api/ventas/editar/{id}(id=${v.codigoVenta})}" method="get">
+                    <button>Editar</button>
+                </form>
+            </td>
+
+        </tr>
+
+    </table>
+</div>

@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="/css/styles.css">
+
+<h1 th:text="${modoEdicion} ? 'Editar Detalle' : 'Nuevo Detalle'"></h1>
+
+<form th:action="${modoEdicion}
+? @{/api/detallesVenta/actualizar/{id}(id=${detalle.codigoDetalleVenta})}
+: @{/api/detallesVenta/guardar}"
+      th:object="${detalle}" method="post">
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>Cantidad</label>
+            <input type="number" th:field="*{cantidad}">
+        </div>
+
+        <div class="field">
+            <label>Precio</label>
+            <input type="number" th:field="*{precioUnitario}">
+        </div>
+
+        <div class="field">
+            <label>Subtotal</label>
+            <input type="number" th:field="*{subtotal}">
+        </div>
+
+        <div class="field">
+            <label>Producto</label>
+            <input type="number" th:field="*{productos.codigoProducto}">
+        </div>
+
+        <div class="field">
+            <label>Venta</label>
+            <input type="number" th:field="*{ventas.codigoVenta}">
+        </div>
+
+    </div>
+
+    <button>Guardar</button>
+    <a href="/api/detallesVenta/get">Volver</a>
+
+</form>

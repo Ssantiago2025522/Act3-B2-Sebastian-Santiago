@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="/css/styles.css">
+
+<h1 th:text="${modoEdicion} ? 'Editar Producto' : 'Nuevo Producto'"></h1>
+
+<form th:action="${modoEdicion}
+? @{/api/productos/actualizar/{id}(id=${producto.codigoProducto})}
+: @{/api/productos/guardar}"
+      th:object="${producto}" method="post">
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>Nombre</label>
+            <input type="text" th:field="*{nombreProducto}">
+        </div>
+
+        <div class="field">
+            <label>Precio</label>
+            <input type="number" step="0.01" th:field="*{precio}">
+        </div>
+
+        <div class="field">
+            <label>Stock</label>
+            <input type="number" th:field="*{stock}">
+        </div>
+
+    </div>
+
+    <div class="btn-row">
+        <button type="submit">Guardar</button>
+        <a href="/api/productos/get">Volver</a>
+    </div>
+
+</form>

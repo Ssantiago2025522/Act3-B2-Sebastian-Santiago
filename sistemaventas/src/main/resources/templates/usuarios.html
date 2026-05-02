@@ -1,0 +1,60 @@
+ <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<h1>Gestión de Usuarios</h1>
+
+<!-- Formulario crear: deshabilitado visualmente para usuarios -->
+<div class="card">
+    <form th:action="@{/api/usuarios/guardar}" th:object="${usuario}" method="post">
+        <div class="form-grid">
+            <div class="field">
+                <label>Username</label>
+                <input type="text" th:field="*{username}" th:disabled="${!esAdmin}">
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" th:field="*{password}" th:disabled="${!esAdmin}">
+            </div>
+            <div class="field">
+                <label>Email</label>
+                <input type="email" th:field="*{email}" th:disabled="${!esAdmin}">
+            </div>
+            <div class="field">
+                <label>Rol</label>
+                <input type="text" th:field="*{rol}" th:disabled="${!esAdmin}">
+            </div>
+        </div>
+        <div class="btn-row">
+            <button th:disabled="${!esAdmin}">Guardar</button>
+            <p th:if="${!esAdmin}" style="color:red; font-size:0.9em;">
+                Solo un administrador puede crear usuarios.
+            </p>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <table>
+        <tr>
+            <th>ID</th><th>Username</th><th>Email</th><th>Rol</th><th>Acción</th>
+        </tr>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.codigoUsuario}"></td>
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.email}"></td>
+            <td th:text="${u.rol}"></td>
+            <td>
+                <form th:action="@{/api/usuarios/eliminar/{id}(id=${u.codigoUsuario})}" method="post">
+                    <button th:disabled="${!esAdmin}">Eliminar</button>
+                </form>
+                <form th:action="@{/api/usuarios/editar/{id}(id=${u.codigoUsuario})}" method="get">
+                    <button th:disabled="${!esAdmin}">Editar</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

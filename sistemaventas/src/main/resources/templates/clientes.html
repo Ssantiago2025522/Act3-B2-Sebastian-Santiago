@@ -1,0 +1,69 @@
+<link rel="stylesheet" href="/css/styles.css">
+
+<h1>Gestión de Clientes</h1>
+
+<div class="card">
+    <form th:action="@{/api/clientes/guardar}" th:object="${cliente}" method="post">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>DPI</label>
+                <input type="number" th:field="*{dpiCliente}" required>
+            </div>
+
+            <div class="field">
+                <label>Nombre</label>
+                <input type="text" th:field="*{nombreCliente}">
+            </div>
+
+            <div class="field">
+                <label>Apellido</label>
+                <input type="text" th:field="*{apellidoCliente}">
+            </div>
+
+            <div class="field">
+                <label>Dirección</label>
+                <input type="text" th:field="*{direccion}">
+            </div>
+
+        </div>
+
+        <div class="btn-row">
+            <button>Guardar</button>
+        </div>
+
+    </form>
+</div>
+
+<div class="card">
+    <table>
+
+        <tr>
+            <th>DPI</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Dirección</th>
+            <th>Acción</th>
+        </tr>
+
+        <tr th:each="c : ${clientes}">
+            <td th:text="${c.dpiCliente}"></td>
+            <td th:text="${c.nombreCliente}"></td>
+            <td th:text="${c.apellidoCliente}"></td>
+            <td th:text="${c.direccion}"></td>
+
+            <td>
+                <form th:action="@{/api/clientes/eliminar/{id}(id=${c.dpiCliente})}" method="post">
+                    <button>Eliminar</button>
+                </form>
+
+                <form th:action="@{/api/clientes/editar/{id}(id=${c.dpiCliente})}" method="get">
+                    <button>Editar</button>
+                </form>
+            </td>
+
+        </tr>
+
+    </table>
+</div>

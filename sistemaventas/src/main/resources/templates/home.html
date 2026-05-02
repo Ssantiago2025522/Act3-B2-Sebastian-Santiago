@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<h1>Bienvenido</h1>
+
+<div class="card">
+
+    <p>
+        Bienvenido,
+        <strong th:text="${username}">Usuario</strong>
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h3>Navegación</h3>
+
+    <div class="btn-row">
+
+        <a href="/api/usuarios/get"><button>Usuarios</button></a>
+        <a href="/api/clientes/get"><button>Clientes</button></a>
+        <a href="/api/productos/get"><button>Productos</button></a>
+        <a href="/api/ventas/get"><button>Ventas</button></a>
+        <a href="/api/detallesVenta/get"><button>Detalle Venta</button></a>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
+</div>
+
+</body>
+</html>

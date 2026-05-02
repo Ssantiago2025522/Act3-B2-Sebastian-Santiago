@@ -1,0 +1,11 @@
+ <link rel="stylesheet" href="/css/styles.css">
+    <title>Error</title>
+</head>
+<body>
+<div class="card" style="text-align:center; margin-top:60px;">
+    <h1 th:text="'Error ' + ${codigo}">Error</h1>
+    <p th:text="${mensaje}">Algo salió mal.</p>
+    <a href="/home">← Volver al inicio</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="/css/styles.css">
+
+<h1 th:text="${modoEdicion} ? 'Editar Cliente' : 'Nuevo Cliente'"></h1>
+
+<form th:action="${modoEdicion}
+? @{/api/clientes/actualizar/{id}(id=${cliente.dpiCliente})}
+: @{/api/clientes/guardar}"
+      th:object="${cliente}" method="post">
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>DPI</label>
+            <input type="number" th:field="*{dpiCliente}">
+        </div>
+
+        <div class="field">
+            <label>Nombre</label>
+            <input type="text" th:field="*{nombreCliente}">
+        </div>
+
+        <div class="field">
+            <label>Apellido</label>
+            <input type="text" th:field="*{apellidoCliente}">
+        </div>
+
+        <div class="field">
+            <label>Dirección</label>
+            <input type="text" th:field="*{direccion}">
+        </div>
+
+    </div>
+
+    <div class="btn-row">
+        <button type="submit">Guardar</button>
+        <a href="/api/clientes/get">Volver</a>
+    </div>
+
+</form>

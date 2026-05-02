@@ -1,0 +1,64 @@
+<link rel="stylesheet" href="/css/styles.css">
+
+<h1>Gestión de Productos</h1>
+
+<div class="card">
+    <form th:action="@{/api/productos/guardar}" th:object="${producto}" method="post">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Nombre</label>
+                <input type="text" th:field="*{nombreProducto}">
+            </div>
+
+            <div class="field">
+                <label>Precio</label>
+                <input type="number" step="0.01" th:field="*{precio}">
+            </div>
+
+            <div class="field">
+                <label>Stock</label>
+                <input type="number" th:field="*{stock}">
+            </div>
+
+        </div>
+
+        <div class="btn-row">
+            <button>Guardar</button>
+        </div>
+
+    </form>
+</div>
+
+<div class="card">
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acción</th>
+        </tr>
+
+        <tr th:each="p : ${productos}">
+            <td th:text="${p.codigoProducto}"></td>
+            <td th:text="${p.nombreProducto}"></td>
+            <td th:text="${p.precio}"></td>
+            <td th:text="${p.stock}"></td>
+
+            <td>
+                <form th:action="@{/api/productos/eliminar/{id}(id=${p.codigoProducto})}" method="post">
+                    <button>Eliminar</button>
+                </form>
+
+                <form th:action="@{/api/productos/editar/{id}(id=${p.codigoProducto})}" method="get">
+                    <button>Editar</button>
+                </form>
+            </td>
+
+        </tr>
+
+    </table>
+</div>

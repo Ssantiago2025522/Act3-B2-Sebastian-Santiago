@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/css/styles.css">
+
+<h1>Registro</h1>
+
+<div class="card">
+
+    <form th:action="@{/registro}" method="post" th:object="${usuario}">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Username</label>
+                <input type="text" th:field="*{username}">
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" th:field="*{password}">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" th:field="*{email}">
+            </div>
+
+        </div>
+
+        <div class="btn-row">
+            <button type="submit">Registrarse</button>
+            <a href="/login">Volver al login</a>
+        </div>
+
+    </form>
+
+</div>
